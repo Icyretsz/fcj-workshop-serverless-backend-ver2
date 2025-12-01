@@ -133,7 +133,7 @@ async function createUser(event: any) {
 
         const cognitoSub = claims.sub; // From JWT token
         const email = claims.email; // From JWT token
-        const username = claims['cognito:username']; // From JWT token
+        const username = data.username || claims.email // From JWT token
         const role = data.role || 'user'; // Default to 'user' role
         const phoneNumber = claims.phone_number; // From JWT token
 
